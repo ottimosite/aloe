@@ -1,5 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Aloe">
-  <rect width="64" height="64" rx="16" fill="#0f1a14"/>
-  <path d="M32 12c7 8 11 15 11 23a11 11 0 0 1-22 0c0-8 4-15 11-23Z" fill="#9bd16c"/>
-  <path d="M32 20c3 5 5 9 5 15a5 5 0 0 1-10 0c0-6 2-10 5-15Z" fill="#18251c"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Ottimo">
+  <rect width="48" height="48" rx="13" fill="#0c2b1f"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M24 38 C24 30 24 20 24 10" stroke="#d8f36b" stroke-width="3.4"/>
+    <path d="M24 38 C19 32 15.5 25 14 16" stroke="#7fd08a" stroke-width="3.2"/>
+    <path d="M24 38 C29 32 32.5 25 34 16" stroke="#7fd08a" stroke-width="3.2"/>
+    <path d="M24 38 C16.5 34.5 12 29.5 10 22" stroke="#3f9e63" stroke-width="3"/>
+    <path d="M24 38 C31.5 34.5 36 29.5 38 22" stroke="#3f9e63" stroke-width="3"/>
+  </g>
+  <circle cx="24" cy="39" r="2.6" fill="#eaf7d8"/>
 </svg>
