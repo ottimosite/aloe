@@ -85,7 +85,7 @@ On Netlify, `npm run build` triggers the same prebuild. The build command publis
 
 ## CI
 
-`.github/workflows/ci.yml` runs on pull requests and pushes to `main`: install, lint, typecheck, a clean build with pinned shared packages via `NETLIFY=true` / `OTTIMO_SPLIT_DIR`, Playwright Chromium installation, E2E smoke plus internal links, and the performance budget. The build prep rewrites contracts' extensionless relative imports to `.js` for Node ESM. It does not deploy. Netlify deploy previews are disabled; production builds happen only when Adrian merges.
+`.github/workflows/ci.yml` runs on pull requests and pushes to `main`: install, lint, typecheck, a clean build with pinned shared packages via `NETLIFY=true` / `OTTIMO_SPLIT_DIR`, Playwright Chromium installation, E2E smoke plus internal links, and the performance budget. The build prep rewrites contracts' extensionless relative imports to `.js` for Node ESM and clones public repos without `API_REPO_TOKEN`; a CI grep step fails if that token reference returns. It does not deploy. Netlify deploy previews are disabled; production builds happen only when Adrian merges.
 
 ## Verification performed
 
