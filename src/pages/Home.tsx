@@ -15,8 +15,8 @@ export function Home() {
             with measured, inferred and unavailable kept distinct.
           </p>
           <div className="hero-actions">
-            <Link className="btn btn-primary" to="/verification">See how verification works</Link>
-            <Link className="btn btn-secondary" to="/methodology">Read the methodology</Link>
+            <Link className="btn btn-primary" to="/pricing">Start with your website</Link>
+            <Link className="btn btn-secondary" to="/what">See how it works</Link>
           </div>
           <p className="hero-note">
             No admin access needed for a baseline. The agency keeps the client relationship and the implementation work.
@@ -164,7 +164,7 @@ export function Home() {
           <h2>Give your next client a baseline worth keeping.</h2>
         </div>
         <div className="hero-actions">
-          <Link className="btn btn-primary" to="/pricing">See plans</Link>
+          <Link className="btn btn-primary" to="/pricing">Start with your website</Link>
           <Link className="btn btn-secondary" to="/sample">Open the sample audit</Link>
         </div>
       </section>

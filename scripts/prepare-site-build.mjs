@@ -9,7 +9,7 @@
  * node_modules/@ottimo/* at the built output.
  */
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, cpSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync, cpSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 
 const repoRoot = path.resolve(import.meta.dirname, '..')
@@ -104,6 +104,32 @@ function installAndBuild(dir, buildScript = 'build') {
   run(dir, npm, ['run', buildScript])
 }
 
+function patchEsmRelativeExtensions(dir) {
+  const dist = path.join(dir, 'dist')
+  if (!existsSync(dist)) return
+
+  const walk = (current) => {
+    for (const entry of readdirSync(current, { withFileTypes: true })) {
+      const full = path.join(current, entry.name)
+      if (entry.isDirectory()) {
+        walk(full)
+        continue
+      }
+      if (!entry.name.endsWith('.js')) continue
+
+      const source = readFileSync(full, 'utf8')
+      const patched = source.replace(
+        /(from\s+|import\s+)['"](\.{1,2}\/[^'"]+)['"]/g,
+        (match, prefix, spec) =>
+          /\.(js|json|node)$/.test(spec) ? match : `${prefix}'${spec}.js'`,
+      )
+      if (patched !== source) writeFileSync(full, patched)
+    }
+  }
+
+  walk(dist)
+}
+
 function repointSharedPackages() {
   const modulesDir = path.join(repoRoot, 'node_modules', '@ottimo')
   if (!existsSync(modulesDir)) return
@@ -137,6 +163,7 @@ const shared = readRevisions(path.join(repoRoot, 'site-rev.txt'))
 for (const { name, sha } of shared) {
   const dir = ensureRepo(name, sha)
   installAndBuild(dir)
+  if (name === 'contracts') patchEsmRelativeExtensions(dir)
   console.log(`Prepared @ottimo/${name} at ${sha.slice(0, 7)}`)
 }
 

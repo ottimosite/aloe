@@ -17,7 +17,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               <Link key={item.href} to={item.href}>{item.label}</Link>
             ))}
           </nav>
-          <Link className="btn btn-primary btn-small header-cta" to="/pricing">Start with a site</Link>
+          <Link className="btn btn-primary btn-small header-cta" to="/pricing">Start with your website</Link>
         </div>
       </header>
 
@@ -32,10 +32,15 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <p className="footer-copy">{brand.footer}</p>
           </div>
           <div className="footer-links" aria-label="Footer">
-            <Link to="/verification">Verification</Link>
-            <Link to="/methodology">Methodology</Link>
+            <Link to="/what">What Ottimo does</Link>
+            <Link to="/local-setup">Local setup</Link>
             <Link to="/pricing">Pricing</Link>
+            <Link to="/signin">Sign in</Link>
+            <Link to="/methodology">Methodology</Link>
             <Link to="/sample">Sample audit</Link>
+            <Link to="/terms">Terms</Link>
+            <Link to="/contact">Contact</Link>
+            <Link to="/privacy">Privacy</Link>
           </div>
         </div>
         <div className="footer-bottom">
