@@ -77,7 +77,13 @@ At the initial scaffold:
 - `npm run build` completed successfully with TypeScript and Vite.
 - Built output: `dist/index.html`, one CSS asset (31.69 kB) and one JS asset (307.40 kB).
 
-These are local scaffold checks. Live deployment and full browser QA are not claimed here.
+Clean-clone verification at commit `761f782`:
+
+- `npm ci` completed from the public `aloe` clone.
+- `NETLIFY=true OTTIMO_SPLIT_DIR=/tmp/ottimo-split npm run build` cloned and built contracts `562400e`, engine `62fe68b`, and components `5fef8ed`.
+- Build output: 31.69 kB CSS and 294.86 kB JS, with the same route shell as the local build.
+
+These are local clean-build checks. Live Netlify deployment and full browser QA are not claimed here.
 
 ## Repository layout
 
