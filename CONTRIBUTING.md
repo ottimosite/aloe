@@ -19,6 +19,13 @@ npm install
 npm run build
 ```
 
+A clean clone build without the sibling checkouts:
+
+```bash
+npm ci
+NETLIFY=true OTTIMO_SPLIT_DIR=/tmp/ottimo-split npm run build
+```
+
 The build runs TypeScript and Vite. Keep the browser bundle using `@ottimo/engine/core` rather than the Playwright-based browser entry point unless the app explicitly adds a browser dependency.
 
 ## Sample content

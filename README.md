@@ -52,6 +52,23 @@ This runs the TypeScript project build and a production Vite build. Output goes 
 npm run preview
 ```
 
+## Clean build and Netlify
+
+The app consumes shared packages by relative file path (`../ottimo-split/*`), which is ideal for local development but not a standalone clone. `site-rev.txt` pins the shared commits used for clean builds.
+
+A clean clone build:
+
+```bash
+git clone https://github.com/ottimosite/aloe.git
+cd aloe
+npm ci
+NETLIFY=true OTTIMO_SPLIT_DIR=/tmp/ottimo-split npm run build
+```
+
+`prebuild` runs `scripts/prepare-site-build.mjs`. When the sibling checkouts exist it skips; when forced by `NETLIFY=true` or `OTTIMO_SPLIT_DIR`, it clones and builds the pinned shared packages into the split directory, then repoints `node_modules/@ottimo/*` at the built output. With no `API_REPO_TOKEN`, the public repos are cloned anonymously; set `API_REPO_TOKEN` only if the shared repos are made private again.
+
+On Netlify, `npm run build` triggers the same prebuild. The build command publishes `dist/`; the shared repos are public, so no token is required for the current setup.
+
 ## Verification performed
 
 At the initial scaffold:
@@ -67,13 +84,17 @@ These are local scaffold checks. Live deployment and full browser QA are not cla
 ```
 .
 ├── index.html
+├── netlify.toml
 ├── package.json
+├── site-rev.txt
 ├── tsconfig.json
 ├── tsconfig.app.json
 ├── tsconfig.node.json
 ├── vite.config.ts
 ├── public/
 │   └── favicon.svg
+├── scripts/
+│   └── prepare-site-build.mjs
 └── src/
     ├── App.tsx
     ├── content.ts
