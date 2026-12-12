@@ -1,2 +1,95 @@
-# aloe
-The MVP for ottimo.site, created with &lt;3 and coffee by @abadiu
+# Aloe
+
+Aloe is the public, evidence-led website verification interface for Ottimo Performance Verification. It is a standalone public site repo for the second interface: a content/marketing front end that can consume the shared Ottimo packages and demonstrate the core finding-to-action logic.
+
+This repo is intentionally independent of the main authenticated application. It does not require Supabase, auth, or the audit API yet.
+
+## What it is
+
+- A public marketing site for verification: home, coverage, methodology, pricing, and an illustrative sample audit.
+- A React + TypeScript + Vite app.
+- Consumes `@ottimo/components` for the shared design system and `@ottimo/contracts` for plan and domain types.
+- Demonstrates `@ottimo/engine/core` by turning sample findings into prioritised actions. The browser bundle uses the pure core module only; it does not load the Playwright-based browser entry point.
+
+## What it is not
+
+- Not the main Ottimo app and not a replacement for it.
+- Not a live audit engine. The sample is illustrative and clearly labelled.
+- Not a backend, contact form, or monitoring system yet.
+
+## Stack
+
+- Vite 7
+- React 19
+- React Router 7
+- TypeScript 5.9
+- `@ottimo/components` (file dependency: `../ottimo-split/components`)
+- `@ottimo/contracts` (file dependency: `../ottimo-split/contracts`)
+- `@ottimo/engine` (file dependency: `../ottimo-split/engine`, imported via `./core`)
+
+## Develop
+
+From this directory, with the sibling split repos checked out under `source/ottimo-split`:
+
+```bash
+npm install
+npm run dev
+```
+
+The dev server runs on `http://127.0.0.1:5174`. The file dependencies point at the sibling checkouts, so changes in the shared packages are picked up when Vite watches them. A rebuild of a shared package may still be required for changes that affect its published `dist/` output.
+
+If the sibling layout is different, update the `file:` paths in `package.json` before installing.
+
+## Build
+
+```bash
+npm run build
+```
+
+This runs the TypeScript project build and a production Vite build. Output goes to `dist/`.
+
+```bash
+npm run preview
+```
+
+## Verification performed
+
+At the initial scaffold:
+
+- `npm install` completed (80 packages, 0 vulnerabilities).
+- `npm run build` completed successfully with TypeScript and Vite.
+- Built output: `dist/index.html`, one CSS asset (31.69 kB) and one JS asset (307.40 kB).
+
+These are local scaffold checks. Live deployment and full browser QA are not claimed here.
+
+## Repository layout
+
+```
+.
+├── index.html
+├── package.json
+├── tsconfig.json
+├── tsconfig.app.json
+├── tsconfig.node.json
+├── vite.config.ts
+├── public/
+│   └── favicon.svg
+└── src/
+    ├── App.tsx
+    ├── content.ts
+    ├── main.tsx
+    ├── styles.css
+    ├── components/
+    │   └── SiteLayout.tsx
+    └── pages/
+        ├── Home.tsx
+        ├── Verification.tsx
+        ├── Methodology.tsx
+        ├── Pricing.tsx
+        ├── SampleAudit.tsx
+        └── NotFound.tsx
+```
+
+## Licensing
+
+MIT, consistent with the Ottimo split repos. See `LICENSE`.

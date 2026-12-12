@@ -1,0 +1,52 @@
+import { type ReactNode } from 'react'
+import { Link } from 'react-router-dom'
+import { brand, nav } from '../content'
+
+export function SiteLayout({ children }: { children: ReactNode }) {
+  return (
+    <div className="site">
+      <a className="skip-link" href="#main">Skip to content</a>
+      <header className="site-header">
+        <div className="site-header-inner">
+          <Link className="wordmark" to="/" aria-label="Aloe home">
+            <span className="wordmark-mark" aria-hidden="true">A</span>
+            <span>{brand.name}</span>
+          </Link>
+          <nav className="site-nav" aria-label="Primary">
+            {nav.map((item) => (
+              <Link key={item.href} to={item.href}>{item.label}</Link>
+            ))}
+          </nav>
+          <Link className="btn btn-primary btn-small header-cta" to="/pricing">Start with a site</Link>
+        </div>
+      </header>
+
+      <main id="main">
+        {children}
+      </main>
+
+      <footer className="site-footer">
+        <div className="site-footer-inner">
+          <div>
+            <p className="footer-wordmark">{brand.name}</p>
+            <p className="footer-copy">{brand.footer}</p>
+          </div>
+          <div className="footer-links" aria-label="Footer">
+            <Link to="/verification">Verification</Link>
+            <Link to="/methodology">Methodology</Link>
+            <Link to="/pricing">Pricing</Link>
+            <Link to="/sample">Sample audit</Link>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>Independent verification for agencies.</span>
+          <span>Measured, inferred, unavailable — kept distinct.</span>
+        </div>
+      </footer>
+    </div>
+  )
+}
+
+export function PageShell({ children }: { children: ReactNode }) {
+  return <div className="page-shell">{children}</div>
+}
