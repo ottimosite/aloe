@@ -1,10 +1,21 @@
 import { Link } from 'react-router-dom'
 import { Badge } from '@ottimo/components'
 import { buildOptimizationActions } from '@ottimo/engine/core'
-import { evidenceStates, faq, findingAnatomy, improvementLoop, sampleIssues } from '../content'
+import { evidenceStates, faq, findingAnatomy, sampleIssues } from '../content'
+import { startUrl } from '../content/site'
 import { PageShell } from '../components/SiteLayout'
 
 const sampleActions = buildOptimizationActions(sampleIssues)
+
+// Only the uncertainty questions belong here. The full FAQ lives on Home,
+// so the single permitted mention in "Who is Ottimo for?" appears once.
+const uncertaintyFaq = faq.filter((item) =>
+  [
+    'Can an audit prove rankings or conversions will improve?',
+    'What happens when something cannot be measured?',
+    'Is monitoring automated?',
+  ].includes(item.question),
+)
 
 export function Methodology() {
   return (
@@ -17,8 +28,8 @@ export function Methodology() {
           reported in a way that a developer or client can inspect.
         </p>
         <div className="hero-actions">
-          <Link className="btn btn-primary" to="/sample">See the sample actions</Link>
-          <Link className="btn btn-secondary" to="/verification">What verification covers</Link>
+          <a className="btn btn-primary" href={startUrl}>Start with your website</a>
+          <Link className="btn btn-secondary" to="/what">What verification covers</Link>
         </div>
       </section>
 
@@ -42,30 +53,17 @@ export function Methodology() {
             </article>
           ))}
         </div>
+        <p className="section-copy methodology-note">
+          Audits are lab measurements in a real browser, up to 10 pages at a time — not real-user field data.
+          Interaction timing (INP) comes from a bounded synthetic interaction pass and is labelled as lab data
+          wherever it appears; a page with nothing safe to interact with reports INP as not measured.
+        </p>
       </section>
 
       <section className="section section-tinted">
         <div className="section-heading">
-          <p className="eyebrow">The loop</p>
-          <h2>Discover, understand, prioritise, verify.</h2>
-        </div>
-        <ol className="process-list">
-          {improvementLoop.map((step, index) => (
-            <li key={step.title}>
-              <span className="process-index">0{index + 1}</span>
-              <div>
-                <h3>{step.title}</h3>
-                <p>{step.body}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="section">
-        <div className="section-heading">
-          <p className="eyebrow">Finding anatomy</p>
-          <h2>A finding should answer four questions.</h2>
+          <p className="eyebrow">How a finding becomes an action</p>
+          <h2>Finding anatomy</h2>
         </div>
         <div className="grid four">
           {findingAnatomy.map((part, index) => (
@@ -86,13 +84,19 @@ export function Methodology() {
             The cards below are illustrative. They show how a finding can be converted into a practical action with
             impact, effort, confidence and verification criteria. They are not a live audit.
           </p>
+          <p className="section-copy">
+            Priority is a ranking aid for the queue, not a second health score. Severity in a real report is
+            escalated by breadth — a high-severity finding on two or more pages counts as critical in the
+            export's overall severity.
+          </p>
         </div>
         <div className="grid three">
           {sampleActions.map((action) => (
             <article className="panel action-panel" key={action.id}>
               <div className="action-head">
+                <Badge tone="neutral">Sample</Badge>
                 <Badge tone={action.priorityScore >= 80 ? 'high' : 'medium'}>
-                  {action.priorityScore} priority
+                  Sample priority {action.priorityScore} of 100
                 </Badge>
                 <Badge tone="neutral">{action.impact} impact</Badge>
               </div>
@@ -107,7 +111,7 @@ export function Methodology() {
                   <dd>{action.confidence}</dd>
                 </div>
                 <div>
-                  <dt>Affected pages</dt>
+                  <dt>Sample pages affected</dt>
                   <dd>{action.affectedPages.length}</dd>
                 </div>
               </dl>
@@ -134,7 +138,7 @@ export function Methodology() {
           <h2>How the methodology handles uncertainty.</h2>
         </div>
         <div className="faq-list">
-          {faq.map((item) => (
+          {uncertaintyFaq.map((item) => (
             <details key={item.question}>
               <summary>{item.question}</summary>
               <p>{item.answer}</p>
