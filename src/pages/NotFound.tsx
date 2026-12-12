@@ -1,18 +1,24 @@
 import { Link } from 'react-router-dom'
+import { ButtonLink, ButtonRow, PageIntro, PageShell, siteButtonClassName } from '@ottimo/components'
 import { startUrl } from '../content/site'
 
 export function NotFound() {
   return (
-    <div className="page-shell">
-      <section className="page-head">
-        <p className="eyebrow">404</p>
-        <h1>That page is not here.</h1>
-        <p className="lede">The link may be out of date. Use the navigation or go back to the overview.</p>
-        <div className="hero-actions">
-          <Link className="btn btn-primary" to="/">Go home</Link>
-          <a className="btn btn-secondary" href={startUrl}>Start with your website</a>
-        </div>
-      </section>
-    </div>
+    <PageShell>
+      <PageIntro
+        eyebrow="404"
+        title="That page is not here."
+        lede="The link may be out of date. Use the navigation or go back to the overview."
+      >
+        <ButtonRow>
+          <Link className={siteButtonClassName()} to="/">
+            Go home
+          </Link>
+          <ButtonLink href={startUrl} variant="secondary">
+            Start with your website
+          </ButtonLink>
+        </ButtonRow>
+      </PageIntro>
+    </PageShell>
   )
 }

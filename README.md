@@ -25,8 +25,11 @@ Forms; no email address is published.
 - Pricing comes from `@ottimo/contracts` (`plans`), never hard-coded here.
 - Methodology demonstrates `@ottimo/engine/core` on clearly labelled
   sample findings. There is no sample-audit page.
-- Shared UI from `@ottimo/components`; site styles in `src/styles.css`
-  consume its `--ottimo-*` tokens with fallbacks.
+- UI is owned by `@ottimo/components` (primitives, composites,
+  interaction, accessibility — including the site layer). This repo
+  owns theme token values, page composition, content and routing:
+  `src/styles.css` is theme + composition only, and pages compose
+  components instead of re-implementing them.
 
 ## Staging
 
