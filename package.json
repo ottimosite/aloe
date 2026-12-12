@@ -8,7 +8,11 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test:e2e": "playwright test",
+    "test:links": "playwright test e2e/links.spec.ts",
+    "test:performance": "node scripts/check-performance-budget.mjs"
   },
   "dependencies": {
     "@ottimo/components": "file:../ottimo-split/components",
@@ -19,9 +23,17 @@
     "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
+    "@eslint/js": "^9.35.0",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.1.12",
     "@types/react-dom": "^19.1.9",
+    "@typescript-eslint/eslint-plugin": "^8.69.0",
+    "@typescript-eslint/parser": "^8.69.0",
     "@vitejs/plugin-react": "^5.0.2",
+    "eslint": "^9.35.0",
+    "eslint-plugin-react-hooks": "^6.1.0",
+    "eslint-plugin-react-refresh": "^0.4.20",
     "typescript": "^5.9.2",
     "vite": "^7.1.5"
   }

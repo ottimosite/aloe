@@ -8,10 +8,10 @@ export const brand = {
 }
 
 export const nav = [
-  { href: '/verification', label: 'Verification' },
-  { href: '/methodology', label: 'Methodology' },
+  { href: '/what', label: 'What Ottimo does' },
+  { href: '/local-setup', label: 'Local setup' },
   { href: '/pricing', label: 'Pricing' },
-  { href: '/sample', label: 'Sample' },
+  { href: '/signin', label: 'Sign in' },
 ]
 
 export const lenses = [
@@ -138,7 +138,7 @@ export const faq = [
   {
     question: 'Will Aloe give a single score?',
     answer:
-      'The primary experience is evidence and prioritisation, not an opaque score. Where a score is useful, its methodology and evidence should be explainable.',
+      'The main value is evidence and prioritisation, not an opaque score. Where a score is useful, its methodology and evidence should be explainable.',
   },
   {
     question: 'Can an audit prove rankings or conversions will improve?',

@@ -13,6 +13,14 @@
   </head>
   <body>
     <div id="root"></div>
+    <form name="contact" netlify netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="contact" />
+      <input name="name" type="text" tabIndex={-1} autoComplete="off" />
+      <input name="email" type="email" tabIndex={-1} autoComplete="off" />
+      <textarea name="message" tabIndex={-1}></textarea>
+      <input name="company" type="text" tabIndex={-1} autoComplete="off" />
+      <input name="bot-field" tabIndex={-1} autoComplete="off" />
+    </form>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
