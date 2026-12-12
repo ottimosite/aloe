@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { startUrl } from '../content/site'
 
 export function NotFound() {
   return (
@@ -9,7 +10,7 @@ export function NotFound() {
         <p className="lede">The link may be out of date. Use the navigation or go back to the overview.</p>
         <div className="hero-actions">
           <Link className="btn btn-primary" to="/">Go home</Link>
-          <Link className="btn btn-secondary" to="/sample">See the sample audit</Link>
+          <a className="btn btn-secondary" href={startUrl}>Start with your website</a>
         </div>
       </section>
     </div>
