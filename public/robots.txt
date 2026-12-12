@@ -1,0 +1,7 @@
+# Staging: this site is noindex until real launch. Remove the disallow
+# below (together with the robots meta and X-Robots-Tag header) only on
+# Adrian's go at launch.
+User-agent: *
+Disallow: /
+
+Sitemap: https://ottimo-aloe.netlify.app/sitemap.xml
