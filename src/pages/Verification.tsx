@@ -1,26 +1,36 @@
 import { Link } from 'react-router-dom'
+import {
+  ButtonLink,
+  ButtonRow,
+  Callout,
+  CtaBand,
+  DeliverableList,
+  PageIntro,
+  PageShell,
+  Panel,
+  ProcessSteps,
+  SectionHeading,
+  siteButtonClassName,
+} from '@ottimo/components'
 import { deliverables, process } from '../content'
 import { startUrl } from '../content/site'
 import { Lenses, LensesHeading } from '../components/Lenses'
-import { PageShell } from '../components/SiteLayout'
 
 export function Verification() {
   return (
     <PageShell>
-      <section className="page-head">
-        <p className="eyebrow">Ottimo Performance Verification</p>
-        <h1>Independent verification for your clients' sites.</h1>
-        <p className="lede">
-          A regular, done-for-you service for small agencies: we baseline your client's site in a real browser,
-          prioritise the fixes, and support verifying the result after your work, within your audit allowance.
-          Live audits measure performance, search visibility, accessibility, AI readiness and technical quality;
-          experience is planned and is not included in live results yet.
-        </p>
-        <div className="hero-actions">
-          <a className="btn btn-primary" href={startUrl}>Start with your website</a>
-          <Link className="btn btn-secondary" to="/methodology">Read the methodology</Link>
-        </div>
-      </section>
+      <PageIntro
+        eyebrow="Ottimo Performance Verification"
+        title="Independent verification for your clients' sites."
+        lede="A regular, done-for-you service for small agencies: we baseline your client's site in a real browser, prioritise the fixes, and support verifying the result after your work, within your audit allowance. Live audits measure performance, search visibility, accessibility, AI readiness and technical quality; experience is planned and is not included in live results yet."
+      >
+        <ButtonRow>
+          <ButtonLink href={startUrl}>Start with your website</ButtonLink>
+          <Link className={siteButtonClassName({ variant: 'secondary' })} to="/methodology">
+            Read the methodology
+          </Link>
+        </ButtonRow>
+      </PageIntro>
 
       <section className="section">
         <LensesHeading />
@@ -28,76 +38,54 @@ export function Verification() {
       </section>
 
       <section className="section section-tinted">
-        <div className="section-heading">
-          <p className="eyebrow">Process</p>
-          <h2>Baseline, prioritise, fix, verify.</h2>
-        </div>
-        <ol className="process-list">
-          {process.map((step, index) => (
-            <li key={step.title}>
-              <span className="process-index">0{index + 1}</span>
-              <div>
-                <h3>{step.title}</h3>
-                <p>{step.body}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <SectionHeading eyebrow="Process" title="Baseline, prioritise, fix, verify." />
+        <ProcessSteps steps={process} />
       </section>
 
       <section className="section">
-        <div className="section-heading split-heading">
-          <div>
-            <p className="eyebrow">Deliverables</p>
-            <h2>The report is built for the next conversation.</h2>
-          </div>
-          <p className="section-copy">
-            You receive a summary you can share, findings that support the summary, and a verification path for the
-            work.
-          </p>
-        </div>
-        <ul className="deliverable-list two">
-          {deliverables.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
+        <SectionHeading
+          eyebrow="Deliverables"
+          title="The report is built for the next conversation."
+          layout="split"
+          copy="You receive a summary you can share, findings that support the summary, and a verification path for the work."
+        />
+        <DeliverableList items={deliverables} columns={2} />
       </section>
 
       <section className="section section-dark">
-        <div className="section-heading">
-          <p className="eyebrow">Boundaries</p>
-          <h2>What an audit should not pretend to prove.</h2>
-        </div>
+        <SectionHeading
+          eyebrow="Boundaries"
+          title="What an audit should not pretend to prove."
+          tone="dark"
+        />
         <div className="grid three">
-          <article className="panel">
+          <Panel tone="dark">
             <h3>Not a single score</h3>
             <p>A summary may be included, but it should be explainable and secondary to the evidence.</p>
-          </article>
-          <article className="panel">
+          </Panel>
+          <Panel tone="dark">
             <h3>Not a guarantee of rankings or conversions</h3>
             <p>Technical observations identify conditions worth addressing; they do not prove future outcomes.</p>
-          </article>
-          <article className="panel">
+          </Panel>
+          <Panel tone="dark">
             <h3>Not a compliance certificate</h3>
             <p>Accessibility findings support review and remediation. They are not a legal or conformance determination.</p>
-          </article>
+          </Panel>
         </div>
-        <p className="boundary-note">
+        <Callout variant="boundary">
           AI readiness is not a visibility promise. It checks whether what your client offers is stated clearly
           enough for AI systems to understand; it cannot guarantee citation or ranking in AI answers.
-        </p>
+        </Callout>
       </section>
 
-      <section className="section cta-band">
-        <div>
-          <p className="eyebrow">Start</p>
-          <h2>Review one client site under a clear method.</h2>
-        </div>
-        <div className="hero-actions">
-          <a className="btn btn-primary" href={startUrl}>Start with your website</a>
-          <Link className="btn btn-secondary" to="/pricing">See pricing</Link>
-        </div>
-      </section>
+      <CtaBand eyebrow="Start" title="Review one client site under a clear method.">
+        <ButtonRow>
+          <ButtonLink href={startUrl}>Start with your website</ButtonLink>
+          <Link className={siteButtonClassName({ variant: 'secondary' })} to="/pricing">
+            See pricing
+          </Link>
+        </ButtonRow>
+      </CtaBand>
     </PageShell>
   )
 }

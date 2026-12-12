@@ -1,5 +1,16 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import {
+  PageIntro,
+  PageShell,
+  Panel,
+  Prose,
+  SectionHeading,
+  SiteButton,
+  TextField,
+  Textarea,
+  UpdatedNote,
+} from '@ottimo/components'
 import { legal } from '../content/legal'
 import type { LegalPage, LegalSection, Segment } from '../content/legal'
 
@@ -27,22 +38,14 @@ function renderParagraph(segments: Segment[], index: number) {
 }
 
 function LegalHero({ eyebrow, title, intro }: { eyebrow: string; title: string; intro: string }) {
-  return (
-    <div className="page-head legal-hero">
-      <p className="eyebrow">{eyebrow}</p>
-      <h1>{title}</h1>
-      <p className="lede">{intro}</p>
-    </div>
-  )
+  return <PageIntro className="legal-hero" eyebrow={eyebrow} title={title} lede={intro} />
 }
 
 function LegalSectionBlock({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="section legal-section">
-      <div className="section-heading">
-        <h2>{title}</h2>
-      </div>
-      <div className="legal-body">{children}</div>
+      <SectionHeading title={title} />
+      <Prose variant="compact">{children}</Prose>
     </section>
   )
 }
@@ -61,11 +64,11 @@ function LegalSections({ sections }: { sections: LegalSection[] }) {
 
 function LegalShell({ page }: { page: LegalPage }) {
   return (
-    <div className="page-shell">
+    <PageShell>
       <LegalHero eyebrow={page.eyebrow} title={page.heading} intro={page.intro} />
-      <p className="muted-updated">Last updated: {legal.lastUpdated}</p>
+      <UpdatedNote>Last updated: {legal.lastUpdated}</UpdatedNote>
       <LegalSections sections={page.sections} />
-    </div>
+    </PageShell>
   )
 }
 
@@ -143,26 +146,24 @@ export function ContactPage() {
   }
 
   return (
-    <div className="page-shell">
+    <PageShell>
       <LegalHero
         eyebrow={legal.contact.eyebrow}
         title={legal.contact.heading}
         intro={legal.contact.intro}
       />
-      <p className="muted-updated">Last updated: {legal.lastUpdated}</p>
+      <UpdatedNote>Last updated: {legal.lastUpdated}</UpdatedNote>
 
       <section className="section legal-section">
-        <div className="section-heading">
-          <h2>{form.sectionTitle}</h2>
-        </div>
+        <SectionHeading title={form.sectionTitle} />
         {sent ? (
-          <div className="panel contact-success" role="status">
+          <Panel as="div" className="contact-success" role="status">
             <p>{form.sent}</p>
             <p className="muted">{form.sentNote.map(renderSegment)}</p>
-          </div>
+          </Panel>
         ) : (
           <form
-            className="panel contact-form"
+            className="ottimo ottimo-panel ottimo-site-form contact-form"
             name="contact"
             method="POST"
             data-netlify="true"
@@ -170,52 +171,46 @@ export function ContactPage() {
             onSubmit={sendMessage}
           >
             <input type="hidden" name="form-name" value="contact" />
-            <p>
-              <label htmlFor="contact-name">{form.nameLabel}</label>
-              <input
-                id="contact-name"
-                name="name"
-                type="text"
-                autoComplete="name"
-                value={name}
-                onChange={(event) => setName(event.target.value)}
-                placeholder={form.namePlaceholder}
-                maxLength={NAME_MAX}
-                required
-              />
-            </p>
-            <p>
-              <label htmlFor="contact-email">{form.emailLabel}</label>
-              <input
-                id="contact-email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                value={email}
-                onChange={(event) => {
-                  setEmail(event.target.value)
-                  setError('')
-                }}
-                placeholder={form.emailPlaceholder}
-                maxLength={EMAIL_MAX}
-                required
-              />
-            </p>
-            <p>
-              <label htmlFor="contact-message">{form.messageLabel}</label>
-              <textarea
-                id="contact-message"
-                name="message"
-                value={message}
-                onChange={(event) => setMessage(event.target.value)}
-                placeholder={form.messagePlaceholder}
-                minLength={MESSAGE_MIN}
-                maxLength={MESSAGE_MAX}
-                rows={6}
-                required
-              />
-            </p>
-            <p aria-hidden="true" className="hidden-honeypot">
+            <TextField
+              id="contact-name"
+              name="name"
+              type="text"
+              label={form.nameLabel}
+              autoComplete="name"
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+              placeholder={form.namePlaceholder}
+              maxLength={NAME_MAX}
+              required
+            />
+            <TextField
+              id="contact-email"
+              name="email"
+              type="email"
+              label={form.emailLabel}
+              autoComplete="email"
+              value={email}
+              onChange={(event) => {
+                setEmail(event.target.value)
+                setError('')
+              }}
+              placeholder={form.emailPlaceholder}
+              maxLength={EMAIL_MAX}
+              required
+            />
+            <Textarea
+              id="contact-message"
+              name="message"
+              label={form.messageLabel}
+              value={message}
+              onChange={(event) => setMessage(event.target.value)}
+              placeholder={form.messagePlaceholder}
+              minLength={MESSAGE_MIN}
+              maxLength={MESSAGE_MAX}
+              rows={6}
+              required
+            />
+            <p aria-hidden="true" className="ottimo-honeypot">
               <label htmlFor="contact-bot-field">Leave this field empty</label>
               <input
                 id="contact-bot-field"
@@ -233,15 +228,15 @@ export function ContactPage() {
               </p>
             )}
             <p>
-              <button className="btn btn-primary" type="submit" disabled={sending}>
+              <SiteButton type="submit" disabled={sending}>
                 {sending ? form.sending : form.button}
-              </button>
+              </SiteButton>
             </p>
           </form>
         )}
       </section>
 
       <LegalSections sections={legal.contact.sections} />
-    </div>
+    </PageShell>
   )
 }

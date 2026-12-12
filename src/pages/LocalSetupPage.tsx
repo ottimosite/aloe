@@ -1,28 +1,17 @@
+import { ButtonLink, CodeBlock, PageIntro, PageShell, Prose } from '@ottimo/components'
 import { startUrl } from '../content/site'
-import { PageShell } from '../components/SiteLayout'
-
-function Code({ children }: { children: string }) {
-  return (
-    <pre className="code-block">
-      <code>{children}</code>
-    </pre>
-  )
-}
 
 export function LocalSetupPage() {
   return (
     <PageShell>
-      <section className="page-head">
-        <p className="eyebrow">Local setup</p>
-        <h1>Audit your live site from your own machine.</h1>
-        <p className="lede">
-          The hosted Ottimo runs under a 1 GB memory limit, and heavy pages can fail there. Run Ottimo locally
-          instead and the audit uses your computer's full memory: same engine, same report, pointed at your live
-          website. This page takes you from clone to a finished audit of a real site.
-        </p>
-      </section>
+      <PageIntro
+        eyebrow="Local setup"
+        title="Audit your live site from your own machine."
+        lede="The hosted Ottimo runs under a 1 GB memory limit, and heavy pages can fail there. Run Ottimo locally instead and the audit uses your computer's full memory: same engine, same report, pointed at your live website. This page takes you from clone to a finished audit of a real site."
+      />
 
-      <section className="section prose">
+      <section className="section prose-section">
+        <Prose>
         <h2>Why run it locally?</h2>
         <p>
           Hosted audits run in a serverless function capped at 1024 MB of memory, and that cap cannot be raised on
@@ -70,7 +59,7 @@ export function LocalSetupPage() {
           holding the backend and shared packages. Clone them exactly like this and the relative paths resolve on
           their own.
         </p>
-        <Code>{`mkdir ottimo-local
+        <CodeBlock>{`mkdir ottimo-local
 cd ottimo-local
 git clone https://github.com/ottimosite/ottimo.git
 mkdir ottimo-split
@@ -79,22 +68,22 @@ git clone https://github.com/ottimosite/api.git
 git clone https://github.com/ottimosite/contracts.git
 git clone https://github.com/ottimosite/engine.git
 git clone https://github.com/ottimosite/components.git
-cd ..`}</Code>
+cd ..`}</CodeBlock>
         <p>You now have:</p>
-        <Code>{`ottimo-local/
+        <CodeBlock>{`ottimo-local/
   ottimo/            the app you run
   ottimo-split/
     api/             backend functions, database, sign-in
     contracts/       shared types, plans and rules data
     engine/          the audit engine
-    components/      shared interface components`}</Code>
+    components/      shared interface components`}</CodeBlock>
 
         <h2>2. Install and build the shared packages</h2>
         <p>
           The app consumes the shared packages as local files, so build them once, in dependency order, then
           install the backend and the app.
         </p>
-        <Code>{`cd ottimo-split/contracts
+        <CodeBlock>{`cd ottimo-split/contracts
 npm install
 npm run build
 
@@ -111,13 +100,13 @@ npm install
 
 cd ../../ottimo
 npm install
-npx playwright install chromium`}</Code>
+npx playwright install chromium`}</CodeBlock>
         <p>The last command installs the Chromium browser the audits run in. It is a one-time download.</p>
 
         <h2>3. Start the local stack and write local settings</h2>
         <p>Still in the <code>ottimo</code> folder:</p>
-        <Code>{`npm run supabase -- start
-npm run setup:local`}</Code>
+        <CodeBlock>{`npm run supabase -- start
+npm run setup:local`}</CodeBlock>
         <p>
           The first command starts the full local stack — database, sign-in, API, mail catcher and admin studio —
           against the backend repository's configuration. Start the full stack: starting only the database (
@@ -134,7 +123,7 @@ npm run setup:local`}</Code>
         </p>
 
         <h2>4. Run Ottimo</h2>
-        <Code>{`npm run dev`}</Code>
+        <CodeBlock>{`npm run dev`}</CodeBlock>
         <p>
           Open <strong>http://127.0.0.1:5173</strong>. That is your local Ottimo: the app, with its backend
           functions running beside it on your machine.
@@ -192,7 +181,7 @@ npm run setup:local`}</Code>
 
         <h2>Stopping and starting again</h2>
         <p>Stop the app with Ctrl+C in its terminal. Stop the local stack with:</p>
-        <Code>{`npm run supabase -- stop`}</Code>
+        <CodeBlock>{`npm run supabase -- stop`}</CodeBlock>
         <p>
           Next time, from the <code>ottimo</code> folder: <code>npm run supabase -- start</code>, then{' '}
           <code>npm run dev</code>. Your local workspace and audits are still there. The local database is
@@ -238,14 +227,13 @@ npm run setup:local`}</Code>
           after your work.
         </p>
         <p>
-          <a className="btn btn-primary" href={startUrl}>
-            Start with your website
-          </a>
+          <ButtonLink href={startUrl}>Start with your website</ButtonLink>
         </p>
         <p>
           Run it locally when a site is too heavy for the hosted ceiling, or when you want the engine on your own
           machine. Either way, it is the same evidence.
         </p>
+        </Prose>
       </section>
     </PageShell>
   )
