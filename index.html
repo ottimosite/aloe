@@ -3,23 +3,40 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0f1a14" />
+    <meta name="theme-color" content="#0c2b1f" />
+    <!-- Staging: noindex until real launch on Adrian's go. Remove this
+         meta, the X-Robots-Tag header in netlify.toml and the robots.txt
+         disallow together at launch. -->
+    <meta name="robots" content="noindex, nofollow" />
     <meta
       name="description"
-      content="Aloe is evidence-led website verification for agencies: measured, inferred and unavailable kept distinct."
+      content="Ottimo audits your client's website in a real browser — performance, search, accessibility, AI readiness and technical quality — and shows what to fix first, with the evidence."
     />
-    <title>Aloe — Verification for agencies</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ottimo — Audit your website and know what to fix next" />
+    <meta
+      property="og:description"
+      content="Ottimo audits your client's website in a real browser — performance, search, accessibility, AI readiness and technical quality — and shows what to fix first, with the evidence."
+    />
+    <title>Ottimo — Audit your website and know what to fix next</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- Critical paint: background and text colour before any CSS or JS
+         loads, so first paint matches the prerendered page (no flash). -->
+    <style>
+      html { background: #f2f7ec; }
+      body { margin: 0; background: #f2f7ec; color: #12261c; }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
-    <form name="contact" netlify netlify-honeypot="bot-field" hidden>
+    <div id="root"><!--app-html--></div>
+    <!-- Netlify Forms declaration. Field names must match exactly what the
+         contact form sends: form-name, name, email, message, bot-field. -->
+    <form name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
       <input type="hidden" name="form-name" value="contact" />
-      <input name="name" type="text" tabIndex={-1} autoComplete="off" />
-      <input name="email" type="email" tabIndex={-1} autoComplete="off" />
-      <textarea name="message" tabIndex={-1}></textarea>
-      <input name="company" type="text" tabIndex={-1} autoComplete="off" />
-      <input name="bot-field" tabIndex={-1} autoComplete="off" />
+      <input name="name" type="text" tabindex="-1" autocomplete="off" />
+      <input name="email" type="email" tabindex="-1" autocomplete="off" />
+      <textarea name="message" tabindex="-1"></textarea>
+      <input name="bot-field" type="text" tabindex="-1" autocomplete="off" />
     </form>
     <script type="module" src="/src/main.tsx"></script>
   </body>
