@@ -6,7 +6,8 @@
  * repo, so the script is a no-op. In a clean checkout (for example Netlify,
  * which checks out only this repository), it clones the pinned commits from
  * site-rev.txt into a writable directory, builds them, and repoints
- * node_modules/@ottimo/* at the built output.
+ * node_modules/@ottimo/* at the built output. The repos are public, so no
+ * repository token is required.
  */
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync, cpSync, writeFileSync } from 'node:fs'
@@ -30,10 +31,7 @@ if (!forced) {
 }
 
 const splitRoot = process.env.OTTIMO_SPLIT_DIR ?? '/tmp/ottimo-split'
-const token = process.env.API_REPO_TOKEN
-if (!token) {
-  console.log('Site build prep: API_REPO_TOKEN not set; cloning the public shared repos.')
-}
+console.log('Site build prep: cloning the public repos without a token.')
 
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm'
 const git = process.platform === 'win32' && existsSync('C:/Program Files/Git/cmd/git.exe')
@@ -65,7 +63,8 @@ function gitOutput(cwd, args) {
 }
 
 function run(cwd, command, args) {
-  execFileSync(command, args, { cwd, stdio: 'inherit', shell: process.platform === 'win32' })
+  const shell = process.platform === 'win32' && command.endsWith('.cmd')
+  execFileSync(command, args, { cwd, stdio: 'inherit', shell })
 }
 
 function ensureRepo(name, sha) {
@@ -77,10 +76,9 @@ function ensureRepo(name, sha) {
 
   if (!existsSync(gitDir)) {
     mkdirSync(splitRoot, { recursive: true })
-    const url = token
-      ? `https://x-access-token:***@github.com/${repo}.git`
-      : `https://github.com/${repo}.git`
+    const url = `https://github.com/${repo}.git`
     execFileSync(git, ['clone', '--quiet', url, target], { stdio: 'inherit' })
+    run(target, git, ['checkout', '--quiet', sha])
   } else {
     const current = gitOutput(target, ['rev-parse', 'HEAD'])
     if (current !== sha) {
