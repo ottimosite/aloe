@@ -79,7 +79,7 @@ npm ci
 NETLIFY=true OTTIMO_SPLIT_DIR=/tmp/ottimo-split npm run build
 ```
 
-`prebuild` runs `scripts/prepare-site-build.mjs`. When the sibling checkouts exist it skips; when forced by `NETLIFY=true` or `OTTIMO_SPLIT_DIR`, it clones and builds the pinned shared packages into the split directory, then repoints `node_modules/@ottimo/*` at the built output. With no `API_REPO_TOKEN`, the public repos are cloned anonymously; set `API_REPO_TOKEN` only if the shared repos are made private again.
+`prebuild` runs `scripts/prepare-site-build.mjs`. When the sibling checkouts exist it skips; when forced by `NETLIFY=true` or `OTTIMO_SPLIT_DIR`, it clones and builds the pinned shared packages into the split directory, then repoints `node_modules/@ottimo/*` at the built output. The shared repos are public, so the build clones them anonymously and no `API_REPO_TOKEN` is required.
 
 On Netlify, `npm run build` triggers the same prebuild. The build command publishes `dist/`; the shared repos are public, so no token is required for the current setup.
 
@@ -95,7 +95,7 @@ On the `feat/aloe-public-pages` branch:
 - `npm run test:e2e` passes 26/26 tests, covering all public routes, internal links from each route, the required CTA, Shopify appearing once in the FAQ, pricing facts from `@ottimo/contracts`, the sign-in link, the contact form (no `mailto:`), and the local-setup content.
 - `npm run test:links` passes 10/10 standalone link checks.
 - `npm run test:performance` passes: 318.0 kB JS / 500 kB, 32.4 kB CSS / 150 kB, 1.2 kB HTML / 30 kB.
-- Clean clone of the branch: `npm ci`, then `NETLIFY=true OTTIMO_SPLIT_DIR=/tmp/ottimo-split npm run build` clones and builds pinned contracts `562400e`, engine `62fe68b`, and components `5fef8ed`. The build prep rewrites contracts' extensionless relative imports to `.js` for Node ESM; the app then builds and all 26 E2E tests pass.
+- Clean clone of the branch: `npm ci`, then `NETLIFY=true OTTIMO_SPLIT_DIR=/tmp/ottimo-split npm run build` with `API_REPO_TOKEN` unset. It clones and builds pinned contracts `562400e`, engine `62fe68b`, and components `5fef8ed`; the prep checks out the pinned SHA after cloning and rewrites contracts' extensionless relative imports to `.js` for Node ESM. The app then builds and all 26 E2E tests pass.
 
 Live Netlify deployment and full browser QA are not claimed here; the branch PR is the handoff for Adrian to merge.
 

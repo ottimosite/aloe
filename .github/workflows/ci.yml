@@ -35,10 +35,18 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      - name: Check public clones need no token
+        run: |
+          if grep -R "API_REPO_TOKEN" scripts .github/workflows; then
+            echo "Unexpected API_REPO_TOKEN reference"
+            exit 1
+          fi
+
       - name: Build with pinned shared packages
         env:
           NETLIFY: 'true'
           OTTIMO_SPLIT_DIR: /tmp/ottimo-split
+          API_REPO_TOKEN: ''
         run: npm run build
 
       - name: Install Chromium

@@ -215,9 +215,7 @@ export function LocalSetupPage() {
         </p>
         <Code children={`git clone https://github.com/ottimosite/aloe.git\ncd aloe\nnpm ci\nNETLIFY=true OTTIMO_SPLIT_DIR=/tmp/ottimo-split npm run build`} />
         <p className="muted">
-          The shared repos are public, so no token is needed. If they are restricted again, set
-          <code>API_REPO_TOKEN</code> with read access. A successful build must produce <code>dist/</code> and,
-          for the app, the assembled functions. Do not use branch heads when a pin is required.
+          The shared repos are public, so no token is needed. A successful build must produce <code>dist/</code> and, for the app, the assembled functions. Do not use branch heads when a pin is required.
         </p>
       </section>
 
