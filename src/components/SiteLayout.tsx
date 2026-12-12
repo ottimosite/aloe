@@ -1,6 +1,7 @@
 import { type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { brand, nav } from '../content'
+import { startUrl } from '../content/site'
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   return (
@@ -17,7 +18,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               <Link key={item.href} to={item.href}>{item.label}</Link>
             ))}
           </nav>
-          <Link className="btn btn-primary btn-small header-cta" to="/pricing">Start with your website</Link>
+          <a className="btn btn-primary btn-small header-cta" href={startUrl}>Start with your website</a>
         </div>
       </header>
 
@@ -37,7 +38,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <Link to="/pricing">Pricing</Link>
             <Link to="/signin">Sign in</Link>
             <Link to="/methodology">Methodology</Link>
-            <Link to="/sample">Sample audit</Link>
+            <Link to="/sample">See a sample finding</Link>
             <Link to="/terms">Terms</Link>
             <Link to="/contact">Contact</Link>
             <Link to="/privacy">Privacy</Link>

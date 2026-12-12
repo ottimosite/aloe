@@ -1,31 +1,34 @@
 import { Link } from 'react-router-dom'
 import { Badge } from '@ottimo/components'
-import { deliverables, lenses, process } from '../content'
+import { deliverables, lenses, plannedLens, process } from '../content'
+import { startUrl } from '../content/site'
 import { PageShell } from '../components/SiteLayout'
 
 export function Verification() {
   return (
     <PageShell>
       <section className="page-head">
-        <p className="eyebrow">Verification</p>
-        <h1>What gets checked, and what it cannot claim.</h1>
+        <p className="eyebrow">Ottimo Performance Verification</p>
+        <h1>Independent verification for your clients' sites.</h1>
         <p className="lede">
-          A public audit of a client site, using a browser and measurable evidence. The report distinguishes direct
-          observations from interpretations, and makes unknown conditions visible rather than guessing.
+          A regular, done-for-you service for small agencies: we baseline your client's site in a real browser,
+          prioritise the fixes, and support verifying the result after your work, within your audit allowance. Live
+          audits measure performance, search visibility, accessibility, AI readiness and technical quality; experience
+          is planned and is not included in live results yet.
         </p>
         <div className="hero-actions">
-          <Link className="btn btn-primary" to="/methodology">Read the methodology</Link>
-          <Link className="btn btn-secondary" to="/pricing">See plans</Link>
+          <a className="btn btn-primary" href={startUrl}>Start with your website</a>
+          <Link className="btn btn-secondary" to="/methodology">Read the methodology</Link>
         </div>
       </section>
 
       <section className="section">
         <div className="section-heading">
-          <p className="eyebrow">Coverage</p>
-          <h2>Five lenses on one site.</h2>
+          <p className="eyebrow">What we verify</p>
+          <h2>Five lenses, measured on every audit.</h2>
           <p className="section-copy">
-            The audit is organised around the lenses that most often affect a client site. Each finding points to
-            the evidence that supports it, the affected pages or resources where available, and what should happen next.
+            Every verification audits your client's site across these five areas in a real browser. If a lens cannot
+            be measured, the report says so — it never fills the gap with a number.
           </p>
         </div>
         <div className="grid five">
@@ -40,6 +43,9 @@ export function Verification() {
             </article>
           ))}
         </div>
+        <p className="muted">
+          <strong>{plannedLens.label}.</strong> {plannedLens.body}
+        </p>
       </section>
 
       <section className="section section-tinted">
@@ -97,6 +103,10 @@ export function Verification() {
             <p>Accessibility findings support review and remediation. They are not a legal or conformance determination.</p>
           </article>
         </div>
+        <p className="muted">
+          AI readiness is not a visibility promise. It checks whether what your client offers is stated clearly
+          enough for AI systems to understand; it cannot guarantee citation or ranking in AI answers.
+        </p>
       </section>
 
       <section className="section cta-band">
@@ -105,8 +115,8 @@ export function Verification() {
           <h2>Review one client site under a clear method.</h2>
         </div>
         <div className="hero-actions">
-          <Link className="btn btn-primary" to="/pricing">See plans</Link>
-          <Link className="btn btn-secondary" to="/sample">See a sample finding</Link>
+          <a className="btn btn-primary" href={startUrl}>Start with your website</a>
+          <Link className="btn btn-secondary" to="/pricing">See pricing</Link>
         </div>
       </section>
     </PageShell>

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { plans } from '@ottimo/contracts'
 import { PageShell } from '../components/SiteLayout'
+import { startUrl } from '../content/site'
 
 export function Pricing() {
   return (
@@ -28,26 +29,43 @@ export function Pricing() {
                 <p className="plan-tagline">{plan.tagline}</p>
               </div>
               <p className="price">
-                ${plan.priceUsdMonthly}
-                <span className="price-period"> / month</span>
+                {plan.id === 'free' ? (
+                  'Free'
+                ) : (
+                  <>
+                    ${plan.priceUsdMonthly}
+                    <span className="price-period"> / month</span>
+                  </>
+                )}
               </p>
               <ul className="check-list">
                 {plan.inclusions.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-              <Link
-                className={plan.id === 'partner' ? 'btn btn-primary' : 'btn btn-secondary'}
-                to="/verification"
-              >
-                {plan.id === 'free' ? 'Start with the public audit' : 'Talk through scope'}
-              </Link>
+              {plan.id === 'free' ? (
+                <a className="btn btn-secondary" href={startUrl}>
+                  Start with your website
+                </a>
+              ) : (
+                <Link
+                  className={plan.id === 'partner' ? 'btn btn-primary' : 'btn btn-secondary'}
+                  to="/verification"
+                >
+                  Talk through scope
+                </Link>
+              )}
             </article>
           ))}
         </div>
         <p className="pricing-note">
-          Every plan is a starting point, not a promise. A scope conversation should confirm pages, browser coverage,
-          monitoring expectations and what the agency will own after the work.
+          Audit attempts count towards the monthly allowance, including audits that fail or complete only some
+          pages. The report says plainly when coverage is partial.
+        </p>
+        <p className="pricing-note">
+          Improve and Partner are hands-on services, not just larger allowances: the diagnosis, action plan and
+          monitoring are done by a person. A scope conversation confirms the client sites, monitoring expectations
+          and what your agency owns after the work. The agency always does the implementation.
         </p>
       </section>
 
@@ -59,7 +77,7 @@ export function Pricing() {
         <div className="grid three">
           <article className="panel">
             <h3>Implementation</h3>
-            <p>The agency owns the client work. Aloe verifies it; it does not silently become the development team.</p>
+            <p>The agency owns the client work. Ottimo verifies it; it does not silently become the development team.</p>
           </article>
           <article className="panel">
             <h3>Continuous scheduling</h3>
@@ -78,8 +96,8 @@ export function Pricing() {
           <h2>Bring one site and a clear decision.</h2>
         </div>
         <div className="hero-actions">
-          <Link className="btn btn-primary" to="/methodology">Read the methodology</Link>
-          <Link className="btn btn-secondary" to="/sample">Open the sample audit</Link>
+          <a className="btn btn-primary" href={startUrl}>Start with your website</a>
+          <Link className="btn btn-secondary" to="/methodology">Read the methodology</Link>
         </div>
       </section>
     </PageShell>

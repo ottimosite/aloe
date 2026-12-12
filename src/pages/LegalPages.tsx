@@ -119,6 +119,7 @@ export function ContactPage() {
         email,
         message,
         company,
+        'bot-field': '',
       })
       const response = await fetch('/', {
         method: 'POST',
@@ -153,7 +154,7 @@ export function ContactPage() {
             <p className="muted">{form.sentNote.map(renderSegment)}</p>
           </div>
         ) : (
-          <form className="panel contact-form" onSubmit={sendMessage} noValidate>
+          <form className="panel contact-form" onSubmit={sendMessage}>
             <p>
               <label htmlFor="contact-name">{form.nameLabel}</label>
               <input

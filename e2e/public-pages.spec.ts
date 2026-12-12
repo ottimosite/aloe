@@ -46,15 +46,23 @@ test.describe('public pages', () => {
 
     for (const plan of plans) {
       expect(text).toContain(plan.name)
-      expect(text).toContain(`$${plan.priceUsdMonthly}`)
+      if (plan.id === 'free') {
+        expect(text).toContain('Free')
+        expect(text).not.toContain('$0')
+      } else {
+        expect(text).toContain(`$${plan.priceUsdMonthly}`)
+      }
     }
+    expect(text).toContain('Audit attempts count towards the monthly allowance')
   })
 
   test('sign-in links to the current app and does not create a local session', async ({ page }) => {
     await page.goto('/signin')
-    const link = page.getByRole('link', { name: /Go to sign in/i }).first()
-    await expect(link).toHaveAttribute('href', /https:\/\/ottimo-site\.netlify\.app\/signin/)
-    expect(await page.locator('body').textContent()).toContain('does not create accounts')
+    const start = page.getByRole('link', { name: /Start with your website/i }).first()
+    await expect(start).toHaveAttribute('href', /https:\/\/ottimo-site\.netlify\.app\/start/)
+    const signIn = page.locator('a[href="https://ottimo-site.netlify.app/signin"]').first()
+    await expect(signIn).toHaveText(/Sign in/)
+    expect(await page.locator('body').textContent()).toContain('Accounts and workspaces live in the Ottimo app')
   })
 
   test('contact uses a form and publishes no mailto address', async ({ page }) => {

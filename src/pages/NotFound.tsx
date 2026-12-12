@@ -9,7 +9,7 @@ export function NotFound() {
         <p className="lede">The link may be out of date. Use the navigation or go back to the overview.</p>
         <div className="hero-actions">
           <Link className="btn btn-primary" to="/">Go home</Link>
-          <Link className="btn btn-secondary" to="/sample">See the sample audit</Link>
+          <Link className="btn btn-secondary" to="/sample">See a sample finding</Link>
         </div>
       </section>
     </div>

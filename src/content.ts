@@ -4,7 +4,7 @@ export const brand = {
   name: 'Aloe',
   description: 'Evidence-led website verification for small agencies.',
   footer:
-    'Aloe is the public interface for Ottimo Performance Verification. Independent audits, prioritised findings and verification after the work.',
+    'Ottimo Performance Verification — for agencies. Independent audits, prioritised findings and verification after the work.',
 }
 
 export const nav = [
@@ -42,6 +42,11 @@ export const lenses = [
   },
 ]
 
+export const plannedLens = {
+  label: 'Planned — not measured yet',
+  body: 'Experience is product direction. It is not measured in live audits and never contributes to a score.',
+}
+
 export const process = [
   {
     title: 'Baseline',
@@ -65,7 +70,7 @@ export const deliverables = [
   'A client-facing summary that leads with the most important observations.',
   'Priority findings with impact, effort and the evidence behind them.',
   'Affected pages, resources and technical context where available.',
-  'A re-audit that states what is verified, what remains and what is unavailable.',
+  'A verification re-audit, within your audit allowance, that states what is verified, what remains and what could not be confirmed.',
 ]
 
 export const evidenceStates = [
@@ -83,25 +88,6 @@ export const evidenceStates = [
     label: 'Unavailable',
     title: 'Not safely observable',
     body: 'The evidence could not be obtained or retained, so absence is not presented as a zero.',
-  },
-]
-
-export const improvementLoop = [
-  {
-    title: 'Discover',
-    body: 'Capture what exists and what can actually be observed.',
-  },
-  {
-    title: 'Understand',
-    body: 'Explain why a finding matters and trace it back to its evidence.',
-  },
-  {
-    title: 'Prioritise',
-    body: 'Choose the next useful action using impact, effort, dependencies and confidence.',
-  },
-  {
-    title: 'Verify',
-    body: 'Re-audit under comparable conditions and report what changed, finding by finding.',
   },
 ]
 
@@ -126,19 +112,19 @@ export const findingAnatomy = [
 
 export const faq = [
   {
-    question: 'Who is this for?',
+    question: 'Who is Ottimo for?',
     answer:
-      'Small agencies with clients of their own, including Shopify agencies. Aloe verifies client sites; the agency keeps the client relationship and does the implementation work.',
+      "Small agencies with clients of their own — including Shopify agencies. Ottimo verifies your clients' sites; you keep the client relationship and do the implementation work.",
   },
   {
-    question: 'Does Aloe need access to the client site?',
+    question: 'Does Ottimo need access to the client site?',
     answer:
       'The audit is designed around publicly accessible website evidence, so no admin access is needed to establish a baseline. Additional access should only be requested when a later step genuinely requires it.',
   },
   {
-    question: 'Will Aloe give a single score?',
+    question: 'Will Ottimo give a single score?',
     answer:
-      'The main value is evidence and prioritisation, not an opaque score. Where a score is useful, its methodology and evidence should be explainable.',
+      'Yes — a health score with a score for each lens, with the entry page counting double, disclosed in the report. The score is a summary, not the product: the findings, evidence and priorities underneath it are what you hand to the client.',
   },
   {
     question: 'Can an audit prove rankings or conversions will improve?',
@@ -153,7 +139,7 @@ export const faq = [
   {
     question: 'Is monitoring automated?',
     answer:
-      'Not yet. Where monitoring is included, it is hands-on for now — regular re-audits and checks by a person — because scheduled audits are not built yet.',
+      'No. Monitoring is a Partner inclusion and it is hands-on: regular re-audits and checks by a person across your client websites, not by a scheduler. Scheduled audits are not built yet.',
   },
 ]
 
