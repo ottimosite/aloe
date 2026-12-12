@@ -85,23 +85,19 @@ On Netlify, `npm run build` triggers the same prebuild. The build command publis
 
 ## CI
 
-`.github/workflows/ci.yml` runs on pull requests and pushes to `main`: install, lint, typecheck, a clean build with pinned shared packages via `NETLIFY=true` / `OTTIMO_SPLIT_DIR`, Playwright Chromium installation, E2E smoke plus internal links, and the performance budget. It does not deploy. Netlify deploy previews are disabled; production builds happen only when Adrian merges.
+`.github/workflows/ci.yml` runs on pull requests and pushes to `main`: install, lint, typecheck, a clean build with pinned shared packages via `NETLIFY=true` / `OTTIMO_SPLIT_DIR`, Playwright Chromium installation, E2E smoke plus internal links, and the performance budget. The build prep rewrites contracts' extensionless relative imports to `.js` for Node ESM. It does not deploy. Netlify deploy previews are disabled; production builds happen only when Adrian merges.
 
 ## Verification performed
 
-At the initial scaffold:
+On the `feat/aloe-public-pages` branch:
 
-- `npm install` completed (80 packages, 0 vulnerabilities).
-- `npm run build` completed successfully with TypeScript and Vite.
-- Built output: `dist/index.html`, one CSS asset (31.69 kB) and one JS asset (307.40 kB).
+- `npm run lint` and `npm run build` pass.
+- `npm run test:e2e` passes 26/26 tests, covering all public routes, internal links from each route, the required CTA, Shopify appearing once in the FAQ, pricing facts from `@ottimo/contracts`, the sign-in link, the contact form (no `mailto:`), and the local-setup content.
+- `npm run test:links` passes 10/10 standalone link checks.
+- `npm run test:performance` passes: 318.0 kB JS / 500 kB, 32.4 kB CSS / 150 kB, 1.2 kB HTML / 30 kB.
+- Clean clone of the branch: `npm ci`, then `NETLIFY=true OTTIMO_SPLIT_DIR=/tmp/ottimo-split npm run build` clones and builds pinned contracts `562400e`, engine `62fe68b`, and components `5fef8ed`. The build prep rewrites contracts' extensionless relative imports to `.js` for Node ESM; the app then builds and all 26 E2E tests pass.
 
-Clean-clone verification at commit `761f782`:
-
-- `npm ci` completed from the public `aloe` clone.
-- `NETLIFY=true OTTIMO_SPLIT_DIR=/tmp/ottimo-split npm run build` cloned and built contracts `562400e`, engine `62fe68b`, and components `5fef8ed`.
-- Build output: 31.69 kB CSS and 294.86 kB JS, with the same route shell as the local build.
-
-These are local clean-build checks. Live Netlify deployment and full browser QA are not claimed here.
+Live Netlify deployment and full browser QA are not claimed here; the branch PR is the handoff for Adrian to merge.
 
 ## Repository layout
 
