@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import { Badge } from '@ottimo/components'
-import { faq, lenses, process, deliverables, brand } from '../content'
+import { faq, process, deliverables } from '../content'
+import { startUrl } from '../content/site'
+import { Lenses, LensesHeading } from '../components/Lenses'
 import { PageShell } from '../components/SiteLayout'
 
 export function Home() {
@@ -8,14 +10,16 @@ export function Home() {
     <PageShell>
       <section className="hero">
         <div className="hero-copy">
-          <p className="eyebrow">Aloe / public interface</p>
-          <h1>Verification you can hand to a client.</h1>
+          <p className="eyebrow">Ottimo Performance Verification — for agencies</p>
+          <h1>Prove the work worked. For your clients, with evidence.</h1>
           <p className="lede">
-            Aloe is the public face of Ottimo Performance Verification: evidence-led audits for small agencies,
-            with measured, inferred and unavailable kept distinct.
+            Ottimo is a done-for-you verification service for small agencies. We audit your client's site in a
+            real browser, prioritise what to fix, then a re-audit after the work, within your audit allowance,
+            can show the client what actually changed — performance, search, accessibility, AI readiness and
+            technical quality, with measured, inferred and unavailable kept distinct.
           </p>
           <div className="hero-actions">
-            <Link className="btn btn-primary" to="/pricing">Start with your website</Link>
+            <a className="btn btn-primary" href={startUrl}>Start with your website</a>
             <Link className="btn btn-secondary" to="/what">See how it works</Link>
           </div>
           <p className="hero-note">
@@ -24,7 +28,7 @@ export function Home() {
         </div>
         <aside className="hero-card" aria-label="Audit scope">
           <div className="hero-card-head">
-            <Badge tone="neutral">Illustrative</Badge>
+            <Badge tone="neutral">Illustrative scope</Badge>
             <span>Baseline before the fix</span>
           </div>
           <h2>What gets verified</h2>
@@ -36,7 +40,7 @@ export function Home() {
             <li>AI readiness: whether what is offered is stated clearly enough to understand</li>
           </ul>
           <div className="hero-card-foot">
-            <span>A public audit</span>
+            <span>Five live lenses</span>
             <span>Report first, score second</span>
           </div>
         </aside>
@@ -78,30 +82,15 @@ export function Home() {
       </section>
 
       <section className="section section-tinted">
-        <div className="section-heading">
-          <p className="eyebrow">Coverage</p>
-          <h2>Five lenses, one evidence trail.</h2>
-          <p className="section-copy">{brand.description}</p>
-        </div>
-        <div className="grid five">
-          {lenses.map((lens, index) => (
-            <article className="panel lens-panel" key={lens.title}>
-              <div className="lens-meta">
-                <span className="panel-number">{String(index + 1).padStart(2, '0')}</span>
-                <Badge tone="neutral">{lens.status}</Badge>
-              </div>
-              <h3>{lens.title}</h3>
-              <p>{lens.body}</p>
-            </article>
-          ))}
-        </div>
+        <LensesHeading />
+        <Lenses />
       </section>
 
       <section className="section">
         <div className="section-heading split-heading">
           <div>
             <p className="eyebrow">The loop</p>
-            <h2>Measure, prioritise, fix, verify.</h2>
+            <h2>Baseline, prioritise, fix, verify.</h2>
           </div>
           <p className="section-copy">
             A baseline is only useful if it survives the work. The loop is designed to make the next audit comparable
@@ -138,8 +127,8 @@ export function Home() {
           ))}
         </ul>
         <div className="section-actions">
-          <Link className="btn btn-primary" to="/sample">See a sample finding</Link>
-          <Link className="btn btn-secondary" to="/pricing">Compare plans</Link>
+          <Link className="btn btn-primary" to="/methodology">Read the methodology</Link>
+          <Link className="btn btn-secondary" to="/pricing">See pricing</Link>
         </div>
       </section>
 
@@ -164,8 +153,8 @@ export function Home() {
           <h2>Give your next client a baseline worth keeping.</h2>
         </div>
         <div className="hero-actions">
-          <Link className="btn btn-primary" to="/pricing">Start with your website</Link>
-          <Link className="btn btn-secondary" to="/sample">Open the sample audit</Link>
+          <a className="btn btn-primary" href={startUrl}>Start with your website</a>
+          <Link className="btn btn-secondary" to="/pricing">See pricing</Link>
         </div>
       </section>
     </PageShell>
